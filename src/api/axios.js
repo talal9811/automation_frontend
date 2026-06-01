@@ -1,14 +1,9 @@
 import axios from 'axios'
+import { getApiBaseUrl } from './config'
 import { clearAuthToken, getAuthToken } from '../lib/authToken'
 
-function normalizeApiBaseUrl(raw) {
-  const base = (raw || 'http://localhost:5001/api').trim()
-  if (!base) return 'http://localhost:5001/api/'
-  return base.endsWith('/') ? base : `${base}/`
-}
-
 const api = axios.create({
-  baseURL: normalizeApiBaseUrl(import.meta.env.VITE_API_URL),
+  baseURL: getApiBaseUrl(),
 })
 
 /** Leading "/" on paths replaces the entire path after origin and drops "/api" — strip so baseURL + path join correctly. */
